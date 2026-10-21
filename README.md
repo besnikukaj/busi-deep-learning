@@ -26,7 +26,7 @@ das wir mit den Läsionsmasken messbar machen.
 3. Erst mit `QUICK_RUN = True` durchlaufen lassen (wenige Minuten), dann mit `False` für echte Resultate.
    Quick-Runs landen in einem eigenen Ordner (`runs_quick/`) und stören die echten Resultate nicht.
 4. Daten werden automatisch geladen. Resultate und Checkpoints landen auf Google Drive unter `MyDrive/busi-deep-learning/`.
-   Bricht Colab ab: einfach erneut ausführen. Fertige Folds werden übersprungen, angefangene setzen bei der letzten Epoche fort.
+   Bricht Colab ab: einfach erneut ausführen. Fertige Folds werden übersprungen, ein angefangener Fold startet neu (1–3 Minuten).
 
 ## Arbeiten im Team
 
@@ -39,7 +39,8 @@ das wir mit den Läsionsmasken messbar machen.
 
 ## Experimente
 
-Referenz **E3**: ResNet-18 vortrainiert + Finetuning (LR 1e-4), Augmentation «standard», gewichteter Loss, 224 px.
+Referenz **E3**: ResNet-18 vortrainiert + Finetuning (Backbone-LR 1e-4, Kopf-LR 1e-3 wie im Kurs-Notebook W06),
+Augmentation «standard», gewichteter Loss, 224 px.
 Pro Experiment wird genau ein Faktor geändert; alle Werte sind Mittelwert ± Std über 5 Folds.
 
 | ID | Faktor | Variante |
@@ -48,14 +49,12 @@ Pro Experiment wird genau ein Faktor geändert; alle Werte sind Mittelwert ± St
 | E2 | Transfer Learning | ResNet-18, Backbone eingefroren |
 | **E3** | **Referenz** | ResNet-18, Finetuning |
 | E4 | Datensplit | naiver Split ohne Duplikatgruppen (Leakage-Demo) |
-| E5 / E6 | Lernrate | 1e-3 / 1e-5 |
+| E5 / E6 | Lernrate (Backbone) | 1e-3 / 1e-5 |
 | E7 / E8 | Batchgrösse | 16 / 64 |
 | E9 / E10 | Augmentation | keine / stark |
 | E11 | Klassenungleichgewicht | ohne Klassengewichte |
 | E12 / E13 | Netzwerkgrösse | BUSINet schmal (16) / breit (64) |
-| E14 | Auflösung | 128 px |
-| E15 | Vortraining | ResNet-18 ohne ImageNet-Gewichte |
-| E16 | Architektur | EfficientNet-B0 |
+| E14 | Vortraining | ResNet-18 ohne ImageNet-Gewichte |
 
 Das finale Modell (Ensemble der 5 Fold-Modelle) wird **einmal** auf dem Testset (153 Bilder) ausgewertet.
 
@@ -87,6 +86,5 @@ Sarah Hakimi · Ivan Seidel · Besnik Ukaj
 - Al-Dhabyani, W., Gomaa, M., Khaled, H. & Fahmy, A. (2020). Dataset of breast ultrasound images. *Data in Brief*, 28, 104863.
 - Pawłowska, A. et al. (2023). Letter to the Editor. Re: «Dataset of breast ultrasound images». *Data in Brief*, 48, 109247.
 - He, K. et al. (2016). Deep Residual Learning for Image Recognition. *CVPR*.
-- Tan, M. & Le, Q. (2019). EfficientNet. *ICML*.
 - Selvaraju, R. R. et al. (2017). Grad-CAM. *ICCV*.
 - Kursunterlagen und Kurs-Notebooks: [ysuter/FHNW-BAI-DeepLearning](https://github.com/ysuter/FHNW-BAI-DeepLearning)
