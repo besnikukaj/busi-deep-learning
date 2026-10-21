@@ -1,0 +1,21 @@
+# Daten & Resultate (werden zur Laufzeit erzeugt)
+data/
+outputs/
+runs/
+*.pt
+*.pth
+*.npy
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
