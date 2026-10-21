@@ -80,7 +80,7 @@ im Training und in der Validierung bzw. im Test landen.
 
 ## Team
 
-Sarah Hakimi · Ivan Seidel · Besnik Ukaj · Kevin Ngo
+Sarah Hakimi · Ivan Seidel · Besnik Ukaj
 
 ## Quellen
 
