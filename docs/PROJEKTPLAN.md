@@ -27,15 +27,15 @@ Berichtet wird **Mittelwert ± Std über 5 Folds**.
 
 | ID | Frage | Variante | Verantwortlich |
 |----|--------|----------|----------------|
-| E1 | Wie gut ist ein eigenes kleines Netz? | BUSINet (Breite 32, LR 1e-3) | _tbd_ |
-| E2 | Reichen ImageNet-Merkmale ohne Anpassung? | ResNet-18 eingefroren (LR 1e-3) | _tbd_ |
-| **E3** | **Referenz** | ResNet-18 Finetuning, Backbone-LR 1e-4, Kopf-LR 1e-3, Batch 32, Augmentation, Klassengewichte, 224 px | _tbd_ |
-| E4 / E5 | Wie empfindlich ist Finetuning auf die Lernrate? | Backbone-LR 1e-3 / 1e-5 | _tbd_ |
-| E6 | Hilft eine kleinere Batchgrösse? | Batch 16 | _tbd_ |
-| E7 | Brauchen wir Augmentation? | ohne Augmentation | _tbd_ |
-| E8 | Ist BUSINet zu gross für so wenig Daten? | BUSINet Breite 16 | _tbd_ |
-| E9 | Helfen Klassengewichte der Sensitivität malignant? | ohne Klassengewichte | _tbd_ |
-| E10 | Wie stark täuscht Data Leakage? | naiver Split ohne Duplikatgruppen | _tbd_ |
+| E1 | Wie gut ist ein eigenes kleines Netz? | BUSINet (Breite 32, LR 1e-3) | Besnik (Vorschlag) |
+| E2 | Reichen ImageNet-Merkmale ohne Anpassung? | ResNet-18 eingefroren (LR 1e-3) | Besnik (Vorschlag) |
+| **E3** | **Referenz** | ResNet-18 Finetuning, Backbone-LR 1e-4, Kopf-LR 1e-3, Batch 32, Augmentation, Klassengewichte, 224 px | Besnik (Vorschlag) |
+| E4 / E5 | Wie empfindlich ist Finetuning auf die Lernrate? | Backbone-LR 1e-3 / 1e-5 | Sarah (Vorschlag) |
+| E6 | Hilft eine kleinere Batchgrösse? | Batch 16 | Sarah (Vorschlag) |
+| E7 | Brauchen wir Augmentation? | ohne Augmentation | Sarah (Vorschlag) |
+| E8 | Ist BUSINet zu gross für so wenig Daten? | BUSINet Breite 16 | Ivan (Vorschlag) |
+| E9 | Helfen Klassengewichte der Sensitivität malignant? | ohne Klassengewichte | Ivan (Vorschlag) |
+| E10 | Wie stark täuscht Data Leakage? | naiver Split ohne Duplikatgruppen | Ivan (Vorschlag) |
 
 Bewusst **gestrichen** (keine eigene Frage oder schon in W06 gezeigt): Batch 64, starke Augmentation, breiteres BUSINet,
 kleinere Bilder, ResNet ohne Vortraining, EfficientNet.
