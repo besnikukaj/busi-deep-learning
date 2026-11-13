@@ -9,14 +9,16 @@ ein gruppierter Split mit 5-facher Kreuzvalidierung, Parameterstudien, eine Fehl
 das wir mit den Läsionsmasken messbar machen.
 
 ➡️ Plan, Experimente und Zeitplan: [`docs/PROJEKTPLAN.md`](docs/PROJEKTPLAN.md)
+➡️ Können wir alles erklären? [`docs/VERSTAENDNIS_CHECK.md`](docs/VERSTAENDNIS_CHECK.md)
 
 ## Inhalt
 
 | Datei | Zweck |
 |---|---|
 | `notebooks/BUSI_Deep_Learning.ipynb` | Hauptnotebook = Abgabe. Kapitel 1–11 folgen dem Bewertungsraster, Kapitel 12 ist das Experimentierjournal |
-| `splits/busi_split.csv` | Fixer Split für alle: Testset, 5 CV-Folds, naiver Split (Leakage-Demo), entfernte Konfliktbilder |
+| `splits/busi_split.csv` | Split zum Nachschlagen (Testset, 5 Folds, naiver Split). Das Notebook berechnet ihn selbst und speichert ihn auf Drive |
 | `docs/PROJEKTPLAN.md` | Fragestellung, Experimente, Zeitplan, Aufgabenteilung |
+| `docs/VERSTAENDNIS_CHECK.md` | Fragen, die der Dozent stellen könnte, mit Musterantworten |
 | `requirements.txt` | nur nötig, wenn ihr lokal statt in Colab arbeitet |
 
 ## Schnellstart (Google Colab)
@@ -24,46 +26,45 @@ das wir mit den Läsionsmasken messbar machen.
 1. Notebook über den Badge oben öffnen.
 2. *Laufzeit → Laufzeittyp ändern → T4 GPU*.
 3. Erst mit `QUICK_RUN = True` durchlaufen lassen (wenige Minuten), dann mit `False` für echte Resultate.
-   Quick-Runs landen in einem eigenen Ordner (`runs_quick/`) und stören die echten Resultate nicht.
-4. Daten werden automatisch geladen. Resultate und Checkpoints landen auf Google Drive unter `MyDrive/busi-deep-learning/`.
-   Bricht Colab ab: einfach erneut ausführen. Fertige Folds werden übersprungen, angefangene setzen bei der letzten Epoche fort.
+   Quick-Runs landen in einem eigenen Ordner (`results_quick/`) und stören die echten Resultate nicht.
+4. Die Daten werden automatisch geladen. Resultate und Modelle landen auf Google Drive unter `MyDrive/busi-deep-learning/`.
+   Bricht Colab ab: einfach erneut ausführen. Fertige Experimente werden übersprungen, ein angefangenes startet neu.
 
 ## Arbeiten im Team
 
-- **Experimente aufteilen:** In Kapitel 9 `RUN_NOW = ["E5_lr_1e-3", ...]` setzen und `RUN_BY` mit eurem Namen füllen.
+- **Experimente aufteilen:** In Kapitel 9 `RUN_NOW = ["E4_lr_1e-3", ...]` auf die eigenen Experimente setzen.
+  Die Hauptmodelle E1–E3 rechnet **eine** Person, weil Kapitel 10–11 deren gespeicherte Modelle brauchen.
 - **Ein gemeinsamer Drive-Ordner:** Den Ordner `busi-deep-learning` in Drive teilen und bei allen als Verknüpfung in
-  «Meine Ablage» ablegen. Dann liest das Notebook alle Resultate gemeinsam ein (Tabelle, Plots, Log in Kapitel 12).
+  «Meine Ablage» ablegen. Dann liest das Notebook alle Resultate gemeinsam ein.
 - **Notebook speichern:** *Datei → Kopie in GitHub speichern* → `besnikukaj/busi-deep-learning`, Branch `main`.
   Notebooks lassen sich nicht sauber mergen: **eine Person pro Notebook gleichzeitig**, kurz im Gruppenchat absprechen.
-- Bilder, Checkpoints (`.pt`) und Outputs nie committen; `.gitignore` verhindert das.
+- Bilder, Modelle (`.pt`) und Outputs nie committen; `.gitignore` verhindert das.
 
 ## Experimente
 
-Referenz **E3**: ResNet-18 vortrainiert + Finetuning (LR 1e-4), Augmentation «standard», gewichteter Loss, 224 px.
-Pro Experiment wird genau ein Faktor geändert; alle Werte sind Mittelwert ± Std über 5 Folds.
+Referenz **E3**: ResNet-18 vortrainiert + Finetuning (Backbone-LR 1e-4, Kopf-LR 1e-3 wie im Kurs-Notebook W06),
+Batch 32, Augmentation, gewichteter Loss, 224 px. Pro Experiment wird genau ein Faktor geändert;
+alle Werte sind Mittelwert ± Std über 5 Folds.
 
-| ID | Faktor | Variante |
+| ID | Frage | Variante |
 |---|---|---|
-| E1 | Eigenes Modell | BUSINet (VGG-artig, 1 Kanal, von Grund auf) |
-| E2 | Transfer Learning | ResNet-18, Backbone eingefroren |
+| E1 | Wie gut ist ein eigenes kleines Netz? | BUSINet (VGG-artig, 1 Kanal, von Grund auf) |
+| E2 | Reichen ImageNet-Merkmale ohne Anpassung? | ResNet-18, Backbone eingefroren |
 | **E3** | **Referenz** | ResNet-18, Finetuning |
-| E4 | Datensplit | naiver Split ohne Duplikatgruppen (Leakage-Demo) |
-| E5 / E6 | Lernrate | 1e-3 / 1e-5 |
-| E7 / E8 | Batchgrösse | 16 / 64 |
-| E9 / E10 | Augmentation | keine / stark |
-| E11 | Klassenungleichgewicht | ohne Klassengewichte |
-| E12 / E13 | Netzwerkgrösse | BUSINet schmal (16) / breit (64) |
-| E14 | Auflösung | 128 px |
-| E15 | Vortraining | ResNet-18 ohne ImageNet-Gewichte |
-| E16 | Architektur | EfficientNet-B0 |
+| E4 / E5 | Wie empfindlich ist Finetuning auf die Lernrate? | Backbone-LR 1e-3 / 1e-5 |
+| E6 | Hilft eine kleinere Batchgrösse? | Batch 16 |
+| E7 | Brauchen wir Augmentation? | ohne Augmentation |
+| E8 | Ist BUSINet zu gross? | BUSINet halb so breit (16 statt 32), Vergleich mit E1 |
+| E9 | Helfen Klassengewichte der Sensitivität malignant? | ohne Klassengewichte |
+| E10 | Wie stark täuscht Data Leakage? | naiver Split ohne Duplikatgruppen |
 
-Das finale Modell (Ensemble der 5 Fold-Modelle) wird **einmal** auf dem Testset (153 Bilder) ausgewertet.
+Das finale Modell (Ensemble der 5 Fold-Modelle) wird **einmal** auf dem Testset ausgewertet.
 
 ## Daten
 
 **BUSI** (Al-Dhabyani et al., 2020): 780 PNG-Bilder von 600 Patientinnen, 3 Klassen, mit Läsionsmasken.
 Das Notebook lädt die Bilder aus [JissaAanJuby/Breast-Cancer-Multimodal-Analysis](https://github.com/JissaAanJuby/Breast-Cancer-Multimodal-Analysis)
-(Kopie von [Kaggle](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset)), Fallback `kagglehub`.
+(Kopie von [Kaggle](https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset)).
 Die Bilder kommen **nicht** ins Repo.
 
 Wichtig: BUSI enthält Duplikate, teils mit widersprüchlichem Label (Pawłowska et al., 2023). Kapitel 2 findet sie per
@@ -87,6 +88,6 @@ Sarah Hakimi · Ivan Seidel · Besnik Ukaj
 - Al-Dhabyani, W., Gomaa, M., Khaled, H. & Fahmy, A. (2020). Dataset of breast ultrasound images. *Data in Brief*, 28, 104863.
 - Pawłowska, A. et al. (2023). Letter to the Editor. Re: «Dataset of breast ultrasound images». *Data in Brief*, 48, 109247.
 - He, K. et al. (2016). Deep Residual Learning for Image Recognition. *CVPR*.
-- Tan, M. & Le, Q. (2019). EfficientNet. *ICML*.
 - Selvaraju, R. R. et al. (2017). Grad-CAM. *ICCV*.
+- Kokhlikyan, N. et al. (2020). Captum: A unified and generic model interpretability library for PyTorch. *arXiv:2009.07896*.
 - Kursunterlagen und Kurs-Notebooks: [ysuter/FHNW-BAI-DeepLearning](https://github.com/ysuter/FHNW-BAI-DeepLearning)

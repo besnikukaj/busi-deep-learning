@@ -7,4 +7,5 @@ scikit-learn
 matplotlib
 pillow
 imagehash
+captum
 jupyterlab
