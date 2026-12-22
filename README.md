@@ -17,7 +17,7 @@ mit einem eigenen CNN (BUSINet) und mit ResNet-18 (Transfer Learning).
 
 ## Experimente
 
-Referenz ist **E3** (ResNet-18 mit Finetuning), bei E8, E11 und E12 ist es E1. Pro Experiment ändern wir genau einen Faktor.
+Referenz ist **E3** (ResNet-18 mit Finetuning), bei E8, E11 und E12 ist es E1, bei E13 ist es E11. Pro Experiment ändern wir genau einen Faktor.
 
 | ID | Frage | Wer |
 |---|---|---|
@@ -32,6 +32,7 @@ Referenz ist **E3** (ResNet-18 mit Finetuning), bei E8, E11 und E12 ist es E1. P
 | E10 | naiver Split (Data Leakage) | Ivan |
 | E11 | ResNet-18 ohne Vortraining | Sarah / Besnik |
 | E12 | BUSINet ohne Augmentation | Sarah / Besnik |
+| E13 | ResNet-18 ohne Vortraining, Lernrate 1e-4 | Besnik |
 
 Eigene Experimente in Kapitel 9 über `RUN_NOW` auswählen. E1–E3 rechnet eine Person, weil Kapitel 10–11 deren Modelle brauchen.
 
