@@ -6,7 +6,7 @@ Gruppenprojekt im Modul **Deep Learning** (BSc Business AI, FHNW, HS 2026).
 Wir klassifizieren Ultraschallbilder der Brust (BUSI-Datensatz) in *normal / benign / malignant*,
 mit einem eigenen CNN (BUSINet) und mit ResNet-18 (Transfer Learning).
 
-**Team:** Sarah Hakimi · Ivan Seidel · Besnik Ukaj · **Abgabe:** 23.12.2026
+**Team:** Sarah Hakimi · Ivan Seidel · Besnik Ukaj · Kevin Ngo · **Abgabe:** 23.12.2026
 
 ## Ausführen
 
