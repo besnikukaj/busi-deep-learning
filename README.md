@@ -26,13 +26,13 @@ Referenz ist **E3** (ResNet-18 mit Finetuning), bei E8, E11 und E12 ist es E1, b
 | **E3** | **Referenz:** ResNet-18 Finetuning | Besnik |
 | E4 / E5 | Lernrate 1e-3 / 1e-5 | Sarah |
 | E6 | Batchgrösse 16 | Sarah |
-| E7 | ohne Augmentation | Sarah |
+| E7 | ohne Augmentation | Sarah (Lauf), Kevin (Auswertung) |
 | E8 | BUSINet schmaler (16 statt 32) | Ivan |
 | E9 | ohne Klassengewichte | Ivan |
-| E10 | naiver Split (Data Leakage) | Ivan |
-| E11 | ResNet-18 ohne Vortraining | Sarah / Besnik |
-| E12 | BUSINet ohne Augmentation | Sarah / Besnik |
-| E13 | ResNet-18 ohne Vortraining, Lernrate 1e-4 | Besnik |
+| E10 | naiver Split (Data Leakage) | Ivan (Lauf), Kevin (Auswertung) |
+| E11 | ResNet-18 ohne Vortraining | Sarah (Vorbereitung), Besnik (Lauf), Kevin (Kontrolle) |
+| E12 | BUSINet ohne Augmentation | Sarah (Vorbereitung), Besnik (Lauf), Kevin (Kontrolle) |
+| E13 | ResNet-18 ohne Vortraining, Lernrate 1e-4 | Besnik (Lauf), Kevin (Kontrolle) |
 
 Eigene Experimente in Kapitel 9 über `RUN_NOW` auswählen. E1–E3 rechnet eine Person, weil Kapitel 10–11 deren Modelle brauchen.
 
