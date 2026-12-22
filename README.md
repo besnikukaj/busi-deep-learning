@@ -1,23 +1,23 @@
 # BUSI – Brustultraschall-Klassifikation mit Deep Learning
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/besnikukaj/busi-deep-learning/blob/main/BUSI_Deep_Learning.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1CYjFwgaMTjDjiw0-fUyrtvJczjAYFato)
 
 Gruppenprojekt im Modul **Deep Learning** (BSc Business AI, FHNW, HS 2026).
 Wir klassifizieren Ultraschallbilder der Brust (BUSI-Datensatz) in *normal / benign / malignant*,
 mit einem eigenen CNN (BUSINet) und mit ResNet-18 (Transfer Learning).
 
-**Team:** Sarah Hakimi · Ivan Seidel · Besnik Ukaj · **Abgabe:** 18.12.2026, 12:00
+**Team:** Sarah Hakimi · Ivan Seidel · Besnik Ukaj · **Abgabe:** 23.12.2026
 
 ## Ausführen
 
-1. Notebook über den Badge oben in Colab öffnen.
+1. Notebook über den Badge oben in Colab öffnen (bearbeitbar für alle mit dem Link).
 2. *Laufzeit → Laufzeittyp ändern → T4 GPU*.
 3. Zuerst `QUICK_RUN = True` (wenige Minuten), dann `False` für echte Resultate.
 4. Die Bilder werden automatisch geladen. Resultate landen auf Google Drive unter `MyDrive/busi-deep-learning/`.
 
 ## Experimente
 
-Referenz ist **E3** (ResNet-18 mit Finetuning). Pro Experiment ändern wir genau einen Faktor.
+Referenz ist **E3** (ResNet-18 mit Finetuning), bei E8, E11 und E12 ist es E1. Pro Experiment ändern wir genau einen Faktor.
 
 | ID | Frage | Wer |
 |---|---|---|
@@ -30,6 +30,8 @@ Referenz ist **E3** (ResNet-18 mit Finetuning). Pro Experiment ändern wir genau
 | E8 | BUSINet schmaler (16 statt 32) | Ivan |
 | E9 | ohne Klassengewichte | Ivan |
 | E10 | naiver Split (Data Leakage) | Ivan |
+| E11 | ResNet-18 ohne Vortraining | Sarah / Besnik |
+| E12 | BUSINet ohne Augmentation | Sarah / Besnik |
 
 Eigene Experimente in Kapitel 9 über `RUN_NOW` auswählen. E1–E3 rechnet eine Person, weil Kapitel 10–11 deren Modelle brauchen.
 
